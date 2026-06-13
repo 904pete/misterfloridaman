@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Florida Man Games | Florida vs America | March 27, 2027 · Orlando, FL</title>
+  <meta name="description" content="The Florida Man Games returns March 27, 2027 at the Central Florida Fairgrounds in Orlando, FL. 50+ competitors, 10 teams, Florida vs America. The world's most unhinged athletic competition." />
+  <meta name="keywords" content="Florida Man Games, Florida vs America, Orlando events 2027, Central Florida Fairgrounds, Florida Man competition, tickets" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Florida Man Games | Florida vs America — March 27, 2027" />
+  <meta property="og:description" content="The world's most unhinged athletic competition returns March 27, 2027 in Orlando, FL. 50+ competitors, 10 teams, Florida vs America." />
+  <meta property="og:url" content="https://www.thefloridamangames.com" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Florida Man Games | Florida vs America" />
+  <meta name="twitter:description" content="March 27, 2027 · Central Florida Fairgrounds · Orlando, FL. The world's most unhinged athletic competition." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "The Florida Man Games: Florida vs America",
+    "alternateName": "The Florida Man Games",
+    "startDate": "2027-03-27",
+    "endDate": "2027-03-27",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+      "@type": "Place",
+      "name": "Central Florida Fairgrounds",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4603 W Colonial Dr",
+        "addressLocality": "Orlando",
+        "addressRegion": "FL",
+        "postalCode": "32808",
+        "addressCountry": "US"
+      }
+    },
+    "description": "The world's most unhinged athletic competition. 50+ competitors, 10 teams, Florida vs America. The 4th Annual Florida Man Games at the Central Florida Fairgrounds in Orlando, FL.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "The Florida Man Games LLC",
+      "url": "https://www.thefloridamangames.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "name": "General Admission",
+      "url": "https://www.tixtree.com/e/the-florida-man-games-florida-vs-america-3bbb6a67a7f5",
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-01-01"
+    },
+    "keywords": "Florida Man Games, Florida vs America, Orlando, Central Florida Fairgrounds, athletic competition, event"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Bebas+Neue&family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand:  '#C8102E',
+            navy:   '#0077C0',
+            dark:   '#0a0f1e',
+            darker: '#060b16',
+          },
+          fontFamily: {
+            display:   ['"Rubik Dirt"', '"Bebas Neue"', 'sans-serif'],
+            condensed: ['"Bebas Neue"', '"Barlow Condensed"', 'sans-serif'],
+            body:      ['Barlow', 'sans-serif'],
+          },
+          transitionDuration: { 400: '400ms' },
+        },
+      },
+    };
+  </script>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    a { text-decoration: none; }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      z-index: 9999;
+      background: #C8102E;
+      color: #fff;
+      font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 4px;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 1rem; outline: 3px solid #fff; outline-offset: 2px; }
+
+    /* Global focus ring */
+    :focus-visible {
+      outline: 3px solid #C8102E;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+
+    .hero-ghost-logo { height: 105%; }
+    .champs-bg { background-position: 60% 25%; }
+    .hero-bg { background-position: 20% center; }
+
+    @media (max-width: 768px) {
+      .hero-ghost-logo { height: 75%; }
+      .champs-bg { background-position: 20% center; }
+      .hero-bg { background-position: 55% center; }
+    }
+  </style>
+</head>
+
+<body class="bg-dark text-white overflow-x-hidden font-body">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    /* ─── simple hash router ─── */
+    function useRoute() {
+      const [hash, setHash] = useState(window.location.hash || '#home');
+      useEffect(() => {
+        const h = () => setHash(window.location.hash || '#home');
+        window.addEventListener('hashchange', h);
+        return () => window.removeEventListener('hashchange', h);
+      }, []);
+      return hash;
+    }
+
+    /* ─── Nav ─── */
+    const NAV_LINKS = [
+      ['Home',            'https://www.thefloridamangames.com'],
+      ['Merch',           'https://702f8d-2.myshopify.com/'],
+      ['Team Signup',     'https://www.thefloridamangames.com/teams'],
+      ['Become a Vendor', 'https://www.thefloridamangames.com/vend'],
+      ['Sponsor',         'https://www.thefloridamangames.com/sponsor'],
+      ['Terms',           'https://www.thefloridamangames.com/terms'],
+      ['Media',           'https://www.thefloridamangames.com/contact-4'],
+    ];
+
+    function Nav() {
+      const [open, setOpen] = useState(false);
+      const close = () => setOpen(false);
+
+      return (
+        <nav aria-label="Main navigation" className="sticky top-0 z-50 border-b border-white/[0.08]"
+             style={{ background: 'rgba(6,11,22,0.97)' }}>
+          <div className="max-w-7xl mx-auto px-6 md:px-8 flex items-center justify-between h-[62px]">
+
+            {/* Logo lockup */}
+            <a href="#home" onClick={close} className="flex items-center gap-3" aria-label="The Florida Man Games — home">
+              <img src="images/logo.png" alt="" aria-hidden="true" className="h-10 w-auto" />
+              <div className="flex flex-col leading-none" aria-hidden="true">
+                <span className="font-condensed font-black text-[15px] tracking-[2px] uppercase text-white/75">
+                  The Florida Man
+                </span>
+                <span className="font-condensed font-black text-[24px] tracking-[1px] uppercase leading-none">
+                  <span className="text-brand">Games™</span>
+                </span>
+              </div>
+            </a>
+
+            {/* Desktop links */}
+            <div className="hidden md:flex items-center gap-3" role="list">
+              {NAV_LINKS.map(([label, href]) => (
+                <a key={label} href={href} role="listitem"
+                   target="_blank" rel="noopener noreferrer"
+                   className="text-[14px] font-semibold tracking-[1px] uppercase text-white/75 hover:text-brand transition-colors whitespace-nowrap">
+                  {label}<span className="sr-only"> (opens in new tab)</span>
+                </a>
+              ))}
+              <a href="https://www.tixtree.com/e/the-florida-man-games-florida-vs-america-3bbb6a67a7f5" target="_blank" rel="noopener noreferrer"
+                 className="bg-brand hover:bg-navy transition-colors text-white font-condensed font-bold text-[13px] tracking-wider uppercase px-4 py-2 rounded whitespace-nowrap ml-1">
+                Get Tickets<span className="sr-only"> (opens in new tab)</span>
+              </a>
+            </div>
+
+            {/* Mobile hamburger */}
+            <button
+              className="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px]"
+              onClick={() => setOpen(o => !o)}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+            >
+              <span className={`block w-6 h-[2px] bg-white transition-all duration-200 ${open ? 'rotate-45 translate-y-[7px]' : ''}`} />
+              <span className={`block w-6 h-[2px] bg-white transition-all duration-200 ${open ? 'opacity-0' : ''}`} />
+              <span className={`block w-6 h-[2px] bg-white transition-all duration-200 ${open ? '-rotate-45 -translate-y-[7px]' : ''}`} />
+            </button>
+          </div>
+
+          {/* Mobile drawer */}
+          {open && (
+            <div id="mobile-menu" className="md:hidden border-t border-white/[0.08]" style={{ background: 'rgba(6,11,22,0.99)' }}>
+              <div className="flex flex-col px-6 py-4 gap-1" role="list">
+                {NAV_LINKS.map(([label, href]) => (
+                  <a key={label} href={href} role="listitem"
+                     target="_blank" rel="noopener noreferrer"
+                     onClick={close}
+                     className="text-[13px] font-semibold tracking-[1.5px] uppercase text-white/80 hover:text-brand transition-colors py-3 border-b border-white/[0.06]">
+                    {label}
+                  </a>
+                ))}
+                <a href="https://www.tixtree.com/e/the-florida-man-games-florida-vs-america-3bbb6a67a7f5" target="_blank" rel="noopener noreferrer" onClick={close}
+                   className="mt-3 bg-brand hover:bg-navy transition-colors text-white font-condensed font-bold text-[15px] tracking-wider uppercase px-5 py-3 rounded text-center block">
+                  Get Tickets
+                </a>
+              </div>
+            </div>
+          )}
+        </nav>
+      );
+    }
+
+    /* ─── Countdown ─── */
+    function Countdown() {
+      const TARGET = new Date('2027-03-27T15:00:00Z');
+      const calc = () => {
+        const d = TARGET - Date.now();
+        if (d <= 0) return { d: 0, h: '00', m: '00' };
+        return {
+          d: Math.floor(d / 86400000),
+          h: String(Math.floor((d % 86400000) / 3600000)).padStart(2, '0'),
+          m: String(Math.floor((d % 3600000) / 60000)).padStart(2, '0'),
+        };
+      };
+      const [t, setT] = useState(calc);
+      useEffect(() => { const id = setInterval(() => setT(calc()), 30000); return () => clearInterval(id); }, []);
+
+      return (
+        <div className="flex items-end gap-4 justify-center md:justify-start" aria-live="polite" aria-label="Countdown to event">
+          {[['d','Days','text-brand'],['h','Hrs','text-white'],['m','Mins','text-navy']].map(([k, label, color], i) => (
+            <React.Fragment key={k}>
+              {i > 0 && <span className="font-condensed font-black text-[34px] text-white/20 pb-6">:</span>}
+              <div className="text-center">
+                <div className={`font-condensed font-black text-[44px] ${color} leading-none`}>{t[k]}</div>
+                <div className="text-[9px] tracking-[2.5px] uppercase text-white/40 mt-1">{label}</div>
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
+      );
+    }
+
+    /* ─── Hero ─── */
+    function Hero() {
+      return (
+        <section className="relative flex items-center overflow-hidden" style={{ minHeight: '91vh' }}>
+          {/* Background — drop images/hero-bg.jpg to activate */}
+          <div className="absolute inset-0 bg-cover hero-bg"
+               style={{ backgroundImage: "url('images/hero-bg.jpg?v=2'), linear-gradient(135deg,#0a0a0a 0%,#162032 60%,#0a0a0a 100%)" }} />
+          <div className="absolute inset-0"
+               style={{ background: 'linear-gradient(100deg,rgba(0,0,0,0.96) 30%,rgba(0,0,0,0.55) 60%,rgba(0,0,0,0.10) 100%)' }} />
+
+          {/* Large ghost logo — fades left into the dark gradient */}
+          <div className="absolute inset-y-0 left-0 flex items-center pointer-events-none" style={{ zIndex: 2, paddingLeft: '4%' }}>
+            <img
+              src="images/logo.png"
+              alt=""
+              aria-hidden="true"
+              className="hero-ghost-logo"
+              style={{
+                width: 'auto',
+                flexShrink: 0,
+                opacity: 0.18,
+                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, white 55%)',
+                maskImage: 'linear-gradient(to right, transparent 0%, white 55%)',
+              }}
+            />
+          </div>
+
+          <div className="relative z-10 px-8 md:px-16 max-w-[700px] pt-14 pb-14 md:pt-0 md:pb-0">
+            <div className="inline-block bg-brand text-white font-condensed font-bold text-[11px] md:text-[15px] tracking-[2px] uppercase px-4 md:px-6 py-[6px] md:py-[8px] rounded-sm mb-5">
+              March 27, 2027 &nbsp;·&nbsp; Orlando, FL
+            </div>
+            <h1 className="font-display font-black uppercase leading-[0.92] tracking-[-1px] mb-3"
+                style={{ fontSize: 'clamp(36px,8.5vw,92px)' }}>
+              The<br />
+              Florida Man<br />
+              <em className="not-italic text-brand">Games</em>
+            </h1>
+            <div className="font-display font-black uppercase tracking-[1px] md:tracking-[3px] mb-4"
+                 style={{ fontSize: 'clamp(12px,4.5vw,28px)' }}>
+              <span className="text-white">★ </span>
+              <span className="text-brand">Florida</span>
+              <span className="text-white"> vs </span>
+              <span className="text-navy">America</span>
+              <span className="text-white"> ★</span>
+            </div>
+            <p className="text-[17px] mb-8 max-w-[480px] leading-[1.55]" style={{ color: 'rgba(255,255,255,0.78)' }}>
+              Five state teams. Five visiting teams. Fifty-plus competitors. One chaotic state of mind.
+              The world's most unhinged athletic competition invades Orlando.
+            </p>
+            <div className="flex gap-4 flex-wrap mb-8 justify-center md:justify-start">
+              <a href="https://www.tixtree.com/e/the-florida-man-games-florida-vs-america-3bbb6a67a7f5" target="_blank"
+                 className="bg-navy hover:bg-brand transition-colors text-white font-condensed font-bold text-[13px] md:text-[16px] tracking-wider uppercase px-5 md:px-9 py-[10px] md:py-[14px] rounded">
+                Get Tickets
+              </a>
+              <a href="https://www.thefloridamangames.com/teams" target="_blank"
+                 className="border-2 border-white/40 hover:border-brand hover:bg-brand transition-colors text-white font-condensed font-bold text-[13px] md:text-[16px] tracking-wider uppercase px-5 md:px-8 py-[10px] md:py-[13px] rounded">
+                Enter the Draft
+              </a>
+            </div>
+            <Countdown />
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Stats bar ─── */
+    function StatsBar() {
+      const stats = [['4th','Annual'],['10','Teams'],['50+','Competitors'],['1','Mentality']];
+      return (
+        <div className="bg-navy py-3 md:py-4">
+          <div className="max-w-7xl mx-auto px-4 md:px-8 flex justify-around items-center">
+            {stats.map(([n, l]) => (
+              <div key={l} className="text-center px-1">
+                <div className="font-condensed font-black text-[22px] md:text-[30px] text-white leading-none">{n}</div>
+                <div className="text-[12px] md:text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'rgba(255,255,255,0.85)' }}>{l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    /* ─── Event cards ─── */
+    const EVENTS = [
+      { tag:'Fan Favorite', name:'Grocery Aisle Brawl',   desc:'Shopping carts, paper towels, pure chaos. First team to clear the aisle wins.',        img:'images/event-brawl.jpg'    },
+      { tag:'Main Event',   name:'Evading Arrest Obstacle Course', desc:'Prove your Florida by evading capture from real police!', img:'images/event-jousting.jpg' },
+      { tag:null,           name:'New Events',            desc:'Coming Soon',                                                                             img:'images/event-mystery.png', mystery:true },
+    ];
+
+    function EventCard({ ev }) {
+      if (ev.mystery) return (
+        <div className="group relative rounded-lg overflow-hidden flex items-end cursor-pointer border-2 border-dashed border-white/[0.15] transition-transform duration-300 hover:scale-[1.03]"
+             style={{ aspectRatio:'4/3', background:'#161616' }}>
+          <div className="absolute inset-0 bg-cover bg-center transition-opacity duration-500 opacity-[0.85] group-hover:opacity-100"
+               style={{ backgroundImage:`url('${ev.img}')` }} />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
+          <div className="relative z-10 p-5">
+            <div className="font-condensed font-black text-[22px] uppercase leading-tight text-white">{ev.name}</div>
+            <div className="text-[12px] mt-1" style={{ color:'rgba(255,255,255,0.65)' }}>{ev.desc}</div>
+          </div>
+        </div>
+      );
+
+      return (
+        <div className="group relative rounded-lg overflow-hidden flex items-end cursor-pointer bg-[#1a1a1a] transition-transform duration-300 hover:scale-[1.03]"
+             style={{ aspectRatio:'4/3' }}>
+          <div className="absolute inset-0 bg-cover bg-center transition-opacity duration-500 opacity-[0.85] group-hover:opacity-100"
+               style={{ backgroundImage:`url('${ev.img}')` }} />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+          <div className="relative z-10 p-5">
+            {ev.tag && (
+              <span className="inline-block bg-brand text-white text-[10px] font-bold tracking-[1.5px] uppercase px-2 py-[3px] rounded-sm mb-2">
+                {ev.tag}
+              </span>
+            )}
+            <div className="font-condensed font-black text-[23px] uppercase leading-tight">{ev.name}</div>
+            <div className="text-[12px] mt-1" style={{ color:'rgba(255,255,255,0.65)' }}>{ev.desc}</div>
+          </div>
+        </div>
+      );
+    }
+
+    function EventsSection() {
+      return (
+        <section id="events" className="py-20 bg-dark">
+          <div className="max-w-7xl mx-auto px-8 md:px-16">
+            <div className="text-brand font-condensed font-bold text-[19px] tracking-[2px] uppercase mb-2">The Events</div>
+            <h2 className="font-display font-black uppercase leading-none mb-10"
+                style={{ fontSize:'clamp(36px,5vw,56px)' }}>Unleash Your Full Florida</h2>
+            <div className="grid gap-6" style={{ gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))' }}>
+              {EVENTS.map(ev => <EventCard key={ev.name} ev={ev} />)}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Champions ─── */
+    function ChampionsSection() {
+      return (
+        <section className="py-20 bg-darker relative overflow-hidden">
+          <div className="absolute inset-0 bg-cover champs-bg"
+               style={{ backgroundImage:"url('images/champions.jpg')", opacity: 0.12 }} />
+          <div className="max-w-7xl mx-auto px-8 md:px-16 relative z-10">
+            <div className="max-w-2xl">
+              <div className="text-brand font-condensed font-bold text-[19px] tracking-[2px] uppercase mb-2">2026 Champions</div>
+              <h2 className="font-display font-black uppercase leading-none mb-5"
+                  style={{ fontSize:'clamp(40px,5vw,62px)' }}>
+                Reigning<br /><em className="not-italic text-navy">Florida Men</em>
+              </h2>
+              <p className="text-[16px] leading-relaxed mb-6" style={{ color:'rgba(255,255,255,0.7)' }}>
+                They came, they brawled, they conquered. Freedom Factory, captained by
+                Cleetus McFarland, took home the belt in one of the most electric finals
+                in Florida Man Games history.
+              </p>
+              <div className="inline-flex items-center gap-3 px-5 py-3 rounded-lg"
+                   style={{ background:'rgba(0,119,192,0.10)', border:'1px solid rgba(0,119,192,0.35)' }}>
+                <span className="text-[26px]">🏆</span>
+                <div>
+                  <div className="text-[10px] tracking-[2px] uppercase" style={{ color:'rgba(255,255,255,0.45)' }}>2026 Champions</div>
+                  <div className="font-condensed font-black text-[22px] text-navy uppercase">Team Freedom Factory</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Press ─── */
+    const PRESS = [
+      ['AP',               'https://apnews.com/article/florida-man-games-5b6179b81fcab5a70764109cd126b207'],
+      ['USA Today',        'https://www.usatoday.com/story/news/nation/2024/02/26/florida-man-games-2024-photos/72743833007/'],
+      ['The New York Times','https://www.nytimes.com/2024/02/25/us/florida-man-games.html'],
+      ['Fox News',         'https://www.foxnews.com/video/6347643760112'],
+      ['CBS News',         'https://www.cbsnews.com/miami/news/at-the-florida-man-games-tank-topped-teams-compete-at-evading-police-wrestling-over-beer-2/'],
+      ['NBC News',         'https://www.nbcnews.com/now/video/florida-man-games-showcases-skill-in-police-evasion-and-mechanical-alligators-204948037875'],
+      ['OutKick',          'https://www.outkick.com/culture/the-florida-man-games-didnt-disappoint'],
+      ['People',           'https://people.com/evading-arrest-among-events-at-florida-man-games-cops-volunteered-as-chasers-8383726'],
+      ['Axios',            'https://www.axios.com/local/tampa-bay/2024/02/27/florida-man-games-2024-st-augustine'],
+      ['Whiskey Riff',     'https://www.whiskeyriff.com/2024/02/26/first-annual-florida-man-games-were-everything-we-could-have-hoped-for-more/'],
+      ['UPI',              'https://www.upi.com/Odd_News/2024/02/26/Florida-Man-Games-St-Augustine/3511708966300/'],
+      ["Men's Journal",    'https://www.mensjournal.com/news/first-ever-florida-man-games-coming-olympics'],
+      ['Sky News',         'https://news.sky.com/story/beer-belly-wrestling-and-evading-arrest-obstacle-course-to-feature-in-first-florida-man-games-12993102'],
+      ['Forbes',           'https://www.forbes.com/sites/ariannajohnson/2023/10/26/the-florida-man-games-meme-comes-to-life-in-new-competition/?sh=17f918295bef'],
+      ['Yahoo News',       'https://news.yahoo.com/florida-man-games-see-photos-170236278.html'],
+      ['The Irish Times',  'https://www.irishtimes.com/video/video/2024/02/29/inaugural-florida-man-games-go-above-and-beyond/'],
+      ['Independent',      'https://www.independent.co.uk/tv/lifestyle/florida-man-games-jacksonville-winners-b2503206.html'],
+      ['Newsweek',         'https://www.newsweek.com/what-are-florida-man-games-new-event-embraces-internet-joke-1838434'],
+    ];
+
+    /* ─── Testimonials ─── */
+    const TESTIMONIALS = [
+      { name: 'Dale R.',   quote: "Met a baddie there, ended up with glitter all over my face and my wife left me. Best day of my life!" },
+      { name: 'Travis K.', quote: "I just watched four dudes beat the shit out of each other over toilet paper and beer. I love this sport!" },
+      { name: 'Brenda M.', quote: "A guy tried to get in holding fresh roadkill. He didn't get to bring it in, but where else would someone even try?!" },
+    ];
+
+    function Testimonials() {
+      return (
+        <section className="py-20 bg-darker">
+          <div className="max-w-7xl mx-auto px-8 md:px-16">
+            <div className="text-brand font-condensed font-bold text-[19px] tracking-[2px] uppercase mb-2">Actual Reaction</div>
+            <h2 className="font-display font-black uppercase leading-none mb-12"
+                style={{ fontSize: 'clamp(36px,5vw,56px)' }}>What Fans Said</h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {TESTIMONIALS.map(({ name, quote }) => (
+                <figure key={name + quote} className="bg-dark rounded-lg p-8 border border-white/[0.06] flex flex-col gap-4">
+                  <blockquote className="font-condensed font-normal text-[22px] leading-snug text-white">
+                    "{quote}"
+                  </blockquote>
+                  <figcaption className="font-condensed font-black text-[14px] tracking-[2px] uppercase text-brand">
+                    — {name}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function PressSection() {
+      return (
+        <section className="py-12 bg-dark" style={{ borderTop:'1px solid rgba(255,255,255,0.06)' }}>
+          <div className="max-w-7xl mx-auto px-8 md:px-16">
+            <div className="text-[14px] tracking-[2.5px] uppercase text-center mb-6"
+                 style={{ color:'rgba(255,255,255,0.28)' }}>As Seen In</div>
+            <div className="flex flex-wrap justify-center items-center gap-y-4 gap-x-10">
+              {PRESS.map(([name, url]) => (
+                <a key={name} href={url} target="_blank" rel="noopener noreferrer"
+                   className="font-condensed font-bold text-[20px] tracking-wider uppercase transition-colors hover:text-white"
+                   style={{ color:'rgba(255,255,255,0.45)' }}>{name}<span className="sr-only"> — press coverage (opens in new tab)</span></a>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── CTA strip ─── */
+    /* ─── About section ─── */
+    function AboutSection() {
+      return (
+        <section className="py-20 bg-darker" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+          <div className="max-w-7xl mx-auto px-8 md:px-16 grid md:grid-cols-2 gap-16 items-start">
+            <div>
+              <div className="text-brand font-condensed font-bold text-[19px] tracking-[2px] uppercase mb-2">About the Event</div>
+              <h2 className="font-display font-black uppercase leading-none mb-6"
+                  style={{ fontSize: 'clamp(32px,4.5vw,52px)' }}>
+                Florida's Wildest<br />Live Event
+              </h2>
+              <p className="text-[16px] leading-relaxed mb-4" style={{ color: 'rgba(255,255,255,0.68)' }}>
+                The Florida Man Games is one of Florida's most talked-about live events. A full-day outdoor festival of athletic chaos held at the Central Florida Fairgrounds in Orlando. Whether you're a festival regular, a live sports fan, or just someone who loves a great time outdoors, this is the event you didn't know you needed.
+              </p>
+              <p className="text-[16px] leading-relaxed mb-4" style={{ color: 'rgba(255,255,255,0.68)' }}>
+                Think of it as part sporting event, part Florida festival, part spectacle you'll be telling stories about for years. Ten state and visiting teams compete across a series of Florida-inspired events including evading arrest obstacle courses and grocery aisle brawls. Competitors are intense. The crowd is louder. The energy is unlike anything else in Orlando entertainment.
+              </p>
+              <p className="text-[16px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.68)' }}>
+                Now in its 4th year, the Florida Man Games has grown into one of the most unique outdoor events in the Southeast, covered by national outlets from the Associated Press to People Magazine. If you're looking for things to do in Orlando in 2027, or searching for the best Florida events this spring, this is it.
+              </p>
+            </div>
+            <div className="flex flex-col gap-4 h-full">
+              {[
+                ['📅', 'Date', 'March 27, 2027'],
+                ['📍', 'Venue', 'Central Florida Fairgrounds · Orlando, FL'],
+                ['🎟️', 'Tickets', 'Available Now'],
+                ['👥', 'Audience', '21+ (recommended)'],
+              ].map(([icon, label, value]) => (
+                <div key={label} className="flex items-center gap-4 bg-dark rounded-lg px-5 py-6 border border-white/[0.06] flex-1">
+                  <span className="text-[26px]">{icon}</span>
+                  <div>
+                    <div className="font-condensed font-bold text-[11px] tracking-[2px] uppercase mb-1" style={{ color: 'rgba(255,255,255,0.40)' }}>{label}</div>
+                    <div className="font-condensed font-normal text-[18px] text-white">{value}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function CTAStrip() {
+      return (
+        <section className="bg-navy py-14">
+          <div className="max-w-7xl mx-auto px-8 md:px-16 flex flex-col items-center gap-6 md:flex-row md:justify-between">
+            <h2 className="font-display font-black uppercase text-white leading-none text-center md:text-left"
+                style={{ fontSize:'clamp(30px,4vw,50px)' }}>
+              Don't Miss the Madness
+            </h2>
+            <a href="https://www.tixtree.com/e/the-florida-man-games-florida-vs-america-3bbb6a67a7f5" target="_blank"
+               className="bg-dark hover:bg-brand transition-colors text-white font-condensed font-bold text-[16px] tracking-wider uppercase px-9 py-[14px] rounded whitespace-nowrap">
+              Get Your Tickets →
+            </a>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Footer ─── */
+    function Footer() {
+      return (
+        <footer className="bg-darker py-10" style={{ borderTop:'1px solid rgba(255,255,255,0.06)' }}>
+          <div className="max-w-7xl mx-auto px-8 md:px-16 flex flex-col items-center gap-4 md:flex-row md:justify-between md:items-center">
+            <div className="font-condensed font-black text-[20px] tracking-widest uppercase text-center md:text-left">
+              The Florida Man <span className="text-brand text-[22px]">Games™</span>
+            </div>
+            <nav aria-label="Footer navigation">
+              <div className="flex gap-6 flex-wrap justify-center">
+                <a href="https://www.thefloridamangames.com/faq" target="_blank" rel="noopener noreferrer"
+                   className="text-[14px] font-semibold tracking-[1px] uppercase hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.50)' }}>FAQ</a>
+                <a href="https://www.thefloridamangames.com/contact" target="_blank" rel="noopener noreferrer"
+                   className="text-[14px] font-semibold tracking-[1px] uppercase hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.50)' }}>Contact</a>
+                <a href="https://www.thefloridamangames.com/location" target="_blank" rel="noopener noreferrer"
+                   className="text-[14px] font-semibold tracking-[1px] uppercase hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.50)' }}>Location</a>
+              </div>
+            </nav>
+            <div className="text-[14px] text-center md:text-right" style={{ color:'rgba(255,255,255,0.50)' }}>
+              © 2027 The Florida Man Games™ · Orlando, FL
+            </div>
+          </div>
+          <div className="max-w-7xl mx-auto px-8 md:px-16 mt-6 pt-6" style={{ borderTop:'1px solid rgba(255,255,255,0.06)' }}>
+            <p className="text-[12px] leading-relaxed max-w-2xl" style={{ color:'rgba(255,255,255,0.35)' }}>
+              The Florida Man Games™ is an annual live athletic competition held in Orlando, Florida, where teams from across the state and country compete in a series of chaotic, Florida-inspired events. The 4th annual event takes place March 27, 2027 at the Central Florida Fairgrounds, 4603 W Colonial Dr, Orlando, FL 32808. As seen in the Associated Press, The New York Times, Fox News, CBS News, NBC News, and 13+ other national media outlets.
+            </p>
+          </div>
+        </footer>
+      );
+    }
+
+    /* ─── Pages ─── */
+    function HomePage() {
+      return (
+        <>
+          <Hero />
+          <StatsBar />
+          <EventsSection />
+          <ChampionsSection />
+          <Testimonials />
+          <PressSection />
+          <AboutSection />
+          <CTAStrip />
+        </>
+      );
+    }
+
+    /* ─── App ─── */
+    function App() {
+      const route = useRoute();
+      return (
+        <>
+          <Nav />
+          <main id="main-content">
+            <HomePage />
+          </main>
+          <Footer />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms & Conditions | The Florida Man Games</title>
+  <meta name="description" content="Terms and conditions for The Florida Man Games. Read before purchasing tickets, competing, or attending the event at the Central Florida Fairgrounds on March 27, 2027." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Terms & Conditions | The Florida Man Games" />
+  <meta property="og:description" content="Official terms and conditions for The Florida Man Games. March 27, 2027 · Orlando, FL." />
+  <meta property="og:url" content="https://www.thefloridamangames.com/terms" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Terms | The Florida Man Games" />
+  <meta name="twitter:description" content="Terms and conditions for The Florida Man Games. March 27, 2027 · Orlando, FL." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Bebas+Neue&family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand:  '#C8102E',
+            navy:   '#0077C0',
+            dark:   '#0a0f1e',
+            darker: '#060b16',
+          },
+          fontFamily: {
+            display:   ['"Rubik Dirt"', '"Bebas Neue"', 'sans-serif'],
+            condensed: ['"Bebas Neue"', '"Barlow Condensed"', 'sans-serif'],
+            body:      ['Barlow', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    a { text-decoration: none; }
+
+    .skip-link {
+      position: absolute; top: -100px; left: 1rem; z-index: 9999;
+      background: #C8102E; color: #fff;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+      padding: 10px 20px; border-radius: 4px; transition: top 0.2s;
+    }
+    .skip-link:focus { top: 1rem; outline: 3px solid #fff; outline-offset: 2px; }
+    :focus-visible { outline: 3px solid #C8102E; outline-offset: 3px; border-radius: 3px; }
+
+    .hero-ghost-logo { height: 105%; }
+    @media (max-width: 768px) { .hero-ghost-logo { height: 75%; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    .terms-body { color: rgba(255,255,255,0.72); font-size: 15px; line-height: 1.75; }
+    .terms-body p { margin-bottom: 1rem; }
+    .terms-body .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 20px;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: #fff; margin-top: 2.5rem; margin-bottom: 0.5rem;
+    }
+    .terms-body .sub-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 16px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.85); margin-top: 1.25rem; margin-bottom: 0.4rem;
+    }
+    .terms-body .indent-1 { padding-left: 1.5rem; }
+    .terms-body .indent-2 { padding-left: 3rem; }
+    .terms-body .caps { color: #fff; }
+    .terms-body a { color: #0077C0; text-decoration: underline; word-break: break-all; }
+    .terms-body a:hover { color: #fff; }
+    .terms-body hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 2.5rem 0; }
+  </style>
+</head>
+
+<body class="bg-dark text-white overflow-x-hidden font-body">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    /* ─── Nav ─── */
+    const NAV_LINKS = [
+      ['Home',            'https://www.thefloridamangames.com'],
+      ['Merch',           'https://702f8d-2.myshopify.com/'],
+      ['Team Signup',     'https://www.thefloridamangames.com/teams'],
+      ['Become a Vendor', 'https://www.thefloridamangames.com/vend'],
+      ['Sponsor',         'https://www.thefloridamangames.com/sponsor'],
+      ['Terms',           'https://www.thefloridamangames.com/terms'],
+      ['Media',           'https://www.thefloridamangames.com/contact-4'],
+    ];
+
+    function Nav() {
+      const [open, setOpen] = useState(false);
+      const close = () => setOpen(false);
+      return (
+        <nav aria-label="Main navigation" className="sticky top-0 z-50 border-b border-white/[0.08]"
+             style={{ background: 'rgba(6,11,22,0.97)' }}>
+          <div className="max-w-7xl mx-auto px-6 md:px-8 flex items-center justify-between h-[62px]">
+            <a href="index.html" onClick={close} className="flex items-center gap-3" aria-label="The Florida Man Games home">
+              <img src="images/logo.png" alt="" aria-hidden="true" className="h-10 w-auto" />
+              <div className="flex flex-col leading-none" aria-hidden="true">
+                <span className="font-condensed font-black text-[15px] tracking-[2px] uppercase text-white/75">The Florida Man</span>
+                <span className="font-condensed font-black text-[24px] tracking-[1px] uppercase leading-none">
+                  <span className="text-brand">Games™</span>
+                </span>
+              </div>
+            </a>
+
+            <div className="hidden md:flex items-center gap-3">
+              {NAV_LINKS.map(([label, href]) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                   className="text-[14px] font-semibold tracking-[1px] uppercase text-white/75 hover:text-brand transition-colors whitespace-nowrap">
+                  {label}
+                </a>
+              ))}
+              <a href="https://www.tixtree.com/e/the-florida-man-games-florida-vs-america-3bbb6a67a7f5"
+                 target="_blank" rel="noopener noreferrer"
+                 className="bg-brand hover:bg-navy transition-colors text-white font-condensed font-bold text-[13px] tracking-wider uppercase px-4 py-2 rounded whitespace-nowrap ml-1">
+                Get Tickets
+              </a>
+            </div>
+
+            <button className="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px]"
+              onClick={() => setOpen(o => !o)}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open} aria-controls="mobile-menu">
+              <span className={`block w-6 h-[2px] bg-white transition-all duration-200 ${open ? 'rotate-45 translate-y-[7px]' : ''}`} />
+              <span className={`block w-6 h-[2px] bg-white transition-all duration-200 ${open ? 'opacity-0' : ''}`} />
+              <span className={`block w-6 h-[2px] bg-white transition-all duration-200 ${open ? '-rotate-45 -translate-y-[7px]' : ''}`} />
+            </button>
+          </div>
+
+          {open && (
+            <div id="mobile-menu" className="md:hidden border-t border-white/[0.08]" style={{ background: 'rgba(6,11,22,0.99)' }}>
+              <div className="flex flex-col px-6 py-4 gap-1">
+                {NAV_LINKS.map(([label, href]) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" onClick={close}
+                     className="text-[13px] font-semibold tracking-[1.5px] uppercase text-white/80 hover:text-brand transition-colors py-3 border-b border-white/[0.06]">
+                    {label}
+                  </a>
+                ))}
+                <a href="https://www.tixtree.com/e/the-florida-man-games-florida-vs-america-3bbb6a67a7f5"
+                   target="_blank" rel="noopener noreferrer" onClick={close}
+                   className="mt-3 bg-brand hover:bg-navy transition-colors text-white font-condensed font-bold text-[15px] tracking-wider uppercase px-5 py-3 rounded text-center block">
+                  Get Tickets
+                </a>
+              </div>
+            </div>
+          )}
+        </nav>
+      );
+    }
+
+    /* ─── Hero ─── */
+    function TermsHero() {
+      return (
+        <section className="relative flex items-center overflow-hidden" style={{ minHeight: '36vh' }}>
+          <div className="absolute inset-0 bg-cover"
+               style={{ backgroundImage: "url('images/hero-bg.jpg')", backgroundPosition: '20% center' }} />
+          <div className="absolute inset-0"
+               style={{ background: 'linear-gradient(100deg,rgba(0,0,0,0.97) 40%,rgba(0,0,0,0.60) 70%,rgba(0,0,0,0.25) 100%)' }} />
+          <div className="relative z-10 px-8 md:px-16 py-16 max-w-[720px]">
+            <div className="inline-block bg-brand text-white font-condensed font-bold text-[15px] tracking-[2px] uppercase px-6 py-[8px] rounded-sm mb-5">
+              The Florida Man Games
+            </div>
+            <h1 className="font-display font-black uppercase leading-[0.92] tracking-[-1px]"
+                style={{ fontSize: 'clamp(52px,8vw,88px)' }}>
+              Terms &amp; <em className="not-italic text-brand">Conditions</em>
+            </h1>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Terms Content ─── */
+    function TermsContent() {
+      return (
+        <section className="py-20 bg-dark">
+          <div className="max-w-4xl mx-auto px-8 md:px-16 terms-body">
+
+            <p>Tickets (including media passes, official team jerseys distributed by The Florida Man Games staff, wristbands, or any other item that grants access) to any and all events hosted by The Florida Man Games (the "Games") are revocable licenses only granting a one-time entry into the venue for the Games (the "Event").</p>
+
+            <div className="section-label">A.</div>
+            <p>The person seeking entry pursuant to such license, and any accompanying minors ("Holder"), agrees that such license is subject to these terms ("Terms") and by purchase, acceptance and/or use of such license, Holder is deemed to have read the Terms, understood them, and agreed to be bound by them.</p>
+
+            <div className="indent-1">
+              <div className="sub-label">a.</div>
+              <p>Management has the right to modify these terms without notice to Holder. The Holder has a duty to read and review these terms before entering the field for the Event. <a href="https://www.thefloridamangames.com/terms" target="_blank" rel="noopener noreferrer">www.thefloridamangames.com/terms</a></p>
+
+              <div className="sub-label">b.</div>
+              <p>Failure to comply with the Terms, Field rules, any security measures, health and safety policies/assessments, or any other rule or policy of Management, shall result in forfeiture of the license and all rights arising under it without refund and shall entitle the Games, the City of St. Augustine, and/or any applicable third-party promoter (collectively, "Management") to pursue all legal remedies available.</p>
+
+              <div className="sub-label">c.</div>
+              <p className="caps">ALL TICKET SALES, SPONSORSHIPS, AND VENDOR RESERVATIONS ARE FINAL. NO REFUNDS FOR ANY REASON including but not limited to, if admission is refused or revoked, field capacity limitations result in ticket cancellation, or the Event is canceled and not rescheduled for any reason, or for any breach of the Terms. Admission may be refused or revoked, and Holder may be ejected in Management's sole discretion.</p>
+
+              <div className="sub-label">d.</div>
+              <p className="caps">HOLDER KNOWINGLY AND VOLUNTARILY ASSUMES ALL RISKS, HAZARDS AND DANGERS incident to the Event and related events, including the risk of personal injury (including death), exposure to communicable diseases, viruses, bacteria or illnesses, or the causes thereof, or lost, stolen or damaged property, whether occurring before, during, or after the Event, however caused, and hereby waives all claims and potential claims relating to such risks, hazards, and dangers.</p>
+            </div>
+
+            <div className="section-label">B.</div>
+            <p>The Event date and time (and gate opening) are subject to change at Management's sole discretion, and no such change shall entitle Holder to a refund or other remedy at law or in equity if Holder cannot attend or for any other reason. In the event the Holder has a selected seat, Holder may be relocated at Management's sole discretion, and no such relocation shall entitle Holder to a refund or other remedy if Holder is relocated to a seat of comparable Face Value.</p>
+
+            <div className="section-label">C.</div>
+            <p>Management is not responsible for lost, stolen, destroyed, duplicated or counterfeit tickets and may refuse to honor them. Tickets may not be used for, or in connection with, any form of commercial purposes including, without limitation, advertising, promotions, contests, sweepstakes, giveaways, gambling, or gaming, without the express written consent of the Games. Use of tickets in violation of law is strictly prohibited and will result in seizure, revocation and/or forfeiture of the license without refund.</p>
+
+            <div className="section-label">E. Security Policy and Consent to Searches</div>
+            <div className="indent-1">
+              <div className="sub-label">a.</div>
+              <p>Holder must comply with all Games and Event policies including without limitation policies addressing security and fan conduct, health and safety, and bags. Holder and Holder's belongings may be searched and assessed. Prohibited items may be confiscated and Holder's admission may be denied or revoked at Management's sole discretion. An exception will be made for medically necessary items after proper inspection at a designated gate.</p>
+
+              <div className="sub-label">b.</div>
+              <p>Holder consents to such searches and assessments and waives all related claims. If Holder does not consent, Holder acknowledges Management has the right to deny or revoke Holder's admission without refund. Management reserves the right to deny or revoke the admission of any person who it determines, in its sole discretion, poses a risk to the health or safety of other attendees or whose conduct violates these Terms, any Event policies, or is otherwise disorderly (or complicit therein) without refund.</p>
+            </div>
+
+            <div className="section-label">F. Consent to Publicity and Games' Privacy Policy</div>
+            <div className="indent-1">
+              <div className="sub-label">a.</div>
+              <p>Holder acknowledges no expectation of privacy attending the Event.</p>
+
+              <div className="sub-label">b.</div>
+              <p>Holder grants irrevocable permission to the Games, to license, use, publish, distribute and/or modify Holder's name, image, likeness, voice, actions, and statements in any medium including, without limitation, audio, video, or images of the Event for any commercial or non-commercial purpose without further authorization or compensation, and waives all claims and potential claims relating to such use unless prohibited by law.</p>
+            </div>
+
+            <div className="section-label">G. Data</div>
+            <div className="indent-1">
+              <div className="sub-label">a.</div>
+              <p>Any collection, use, and/or disclosure of Holder data in connection with Holder's use of the ticket license, attendance at the Event, or use of the websites, mobile applications, and other online or offline services of the Games, including without limitation use of the any Wi-Fi network, (the "Services"), are subject to the Games' Privacy Policy.</p>
+            </div>
+
+            <div className="section-label">H. Copyright</div>
+            <div className="indent-1">
+              <div className="sub-label">a.</div>
+              <p>Holder agrees not to use any recordings from event to create, transmit, display, distribute, exploit, misappropriate or sell (or aid in such activity):</p>
+              <div className="indent-1">
+                <p>i. in any form, any description or account (whether text, data or visual) of the Event or related events (collectively, "Descriptive Data") for any commercial or non-commercial purpose.</p>
+                <p>ii. any images, videos, audio or other form of display or public performance or reproduction of any portion of the Event or related events ("Works") for any commercial or non-personal purpose; or</p>
+                <p>iii. livestreams of any portion of the Event or related events ("Livestreams").</p>
+              </div>
+
+              <div className="sub-label">b.</div>
+              <p>Holder agrees that by admission into the Event, Holder shall be deemed to have signed the ticket and granted an exclusive worldwide, irrevocable, perpetual, sub-licensable, royalty-free full assignment without reservation, of any Works, Livestreams, and Descriptive Data.</p>
+            </div>
+
+            <div className="section-label">I. Trademarks</div>
+            <div className="indent-1">
+              <div className="sub-label">a.</div>
+              <p>The following marks used as source indicators for Games' products and services are owned, controlled, and marketed exclusively by the Games: THE FLORIDA MAN GAMES™, Logo, THE WILDEST COMPETITION SPORTING EVENTS ON EARTH™, WEAPONIZED POOL NOODLE MUD DUEL™, EVADING ARREST OBSTACLE COURSE™. Holder's unlicensed use of these marks is strictly prohibited.</p>
+
+              <div className="sub-label">b.</div>
+              <p>All marks displayed or used as source indicators not owned by the Games are lawfully displayed or used under non-exclusive revocable licenses by their respective owners or authorized licensors and Management. Holder's unlicensed use of these marks is strictly prohibited.</p>
+            </div>
+
+            <div className="section-label">J. Release, Waiver &amp; Covenant Not to Sue</div>
+            <div className="indent-1">
+              <div className="sub-label">a.</div>
+              <p className="caps">HOLDER UNDERSTANDS THAT THEY ARE RELEASING AND WAIVING CERTAIN POTENTIAL RIGHTS HELD BY HOLDER.</p>
+
+              <div className="sub-label">b.</div>
+              <p>"Released Parties" means:</p>
+              <div className="indent-1">
+                <p>i. The Florida Man Games, LLC, City of St. Augustine, and each of their respective direct and indirect affiliates, administrators, designees, licensees, agents, owners, officers, directors, employees, contractors (and their employees) and other personnel.</p>
+                <p>ii. The direct and indirect owners, lessees and sublessees of Francis Field and related grounds (including, without limitation, parking areas and entry gates) ("Field").</p>
+                <p>iii. All third parties performing services at the Field.</p>
+                <p>iv. Any parents, subsidiaries, affiliated and related companies and officers, directors, owners, members, managers, partners, employers, employees, agents, contractors, subcontractors, insurers, representatives, successors and/or assigns of each of the foregoing entities and persons, whether past, present, or future and whether in their institutional or personal capacities.</p>
+              </div>
+
+              <div className="sub-label">c.</div>
+              <p>"Related Persons" means:</p>
+              <div className="indent-1">
+                <p>i. Holder's heirs, assigns, executors, administrators, next of kin, anyone attending the Event with Holder (which persons Holder represents have authorized Holder to act on their behalf for purposes of the release herein), and other persons acting or purporting to act on Holder's or their behalf.</p>
+              </div>
+
+              <div className="sub-label">d.</div>
+              <p>On behalf of Holder and Holder's Related Persons, Holder knowingly and voluntarily releases and covenants not to sue each of the Released Parties with respect to any and all claims that Holder or any of Holder's "Related Persons" may have or hereafter accrue, against any of the Released Parties, that relate to any of the risks, hazards and dangers described herein, including without limitation any and all claims that arise out of or relate in any way to Holder's entry into, or presence within or around, the Event (including all risks related thereto, including without limitation in parking areas or entry gates, or associated with locations near the Field) or compliance with any rules, regulations, or protocols applicable to the Event, interaction with any personnel of any of the Released Parties at the Event, or exposure to COVID-19, in each case whether caused by any action, inaction or negligence of any Released Party or otherwise.</p>
+            </div>
+
+            <div className="section-label">K.</div>
+            <p>Holder agrees to indemnify and hold harmless the Games, Management, the City of St. Augustine, and any applicable third-party promoter and each of their respective subsidiaries, affiliates, owners, members, managers, employees, directors, officers, agents, and partners from and against all liabilities, claims, damages, losses, costs, and expenses (including reasonable professional and/or attorneys' fees and costs) relating to or arising out of your use of the ticket.</p>
+
+            <div className="section-label">L.</div>
+            <p className="caps">THE HOLDER SHALL NOT BE ENTITLED TO ANY SPECIAL, CONSEQUENTIAL, INCIDENTAL, INDIRECT OR EXEMPLARY DAMAGES OF ANY KIND INCLUDING, WITHOUT LIMITATION, ANY AMOUNT PAID IN EXCESS OF FACE VALUE FOR THE TICKET.</p>
+            <div className="indent-1">
+              <div className="sub-label">a.</div>
+              <p className="caps">ANY DISPUTE, CLAIM, OR CAUSE OF ACTION IN ANY WAY RELATED TO THE TICKET OR THE EVENT SHALL BE RESOLVED BY MANDATORY, CONFIDENTIAL, FINAL, AND BINDING ARBITRATION IN ST. JOHNS COUNTY, FLORIDA REGARDLESS OF WHERE HOLDER RESIDES OR FROM WHERE HOLDER PURCHASED THEIR TICKET.</p>
+
+              <div className="sub-label">b.</div>
+              <p className="caps">HOLDER AND MANAGEMENT AGREE THAT ALL DISPUTES SHALL BE ARBITRATED ON AN INDIVIDUAL BASIS.</p>
+            </div>
+
+            <div className="section-label">M.</div>
+            <p className="caps">HOLDER UNDERSTANDS, ACKNOWLEDGES AND AGREES THAT THEY ARE WAIVING THEIR RIGHT TO A COURT OR JURY TRIAL AND ANY RIGHT TO LITIGATE OR ARBIRTRATE ANY CLAIM AS A CLASS ACTION, REPRESENTATIVE ACTION, OR CLASS ARBITRATION. IF HOLDER DOES NOT CONSENT TO THIS CLAUSE, HOLDER MUST LEAVE OR NOT ENTER THE STADIUM. THIS CLAUSE IS GOVERNED BY THE FEDERAL ARBITRATION ACT.</p>
+
+            <div className="section-label">N.</div>
+            <p>If any Term of this revocable license is determined to be invalid, illegal, or unenforceable, it shall be deemed severed and not affect the enforceability of any other provisions, which shall be enforced as if the revocable license did not contain the invalid, illegal, or unenforceable provision.</p>
+
+            <div className="section-label">O.</div>
+            <p>No course of dealing and no delay on the part of Games in exercising any remedy shall operate as a waiver thereof or otherwise prejudice its rights or remedies, and no right, power or remedy conferred hereby shall be exclusive of any other right, power or remedy referred to herein or now hereafter available at law, in equity, by statute or otherwise, the parties having agreed that all remedies are cumulative.</p>
+
+            <div className="section-label">P.</div>
+            <p>The waiver of any breach of any covenant herein by Games shall not be construed as a waiver of any subsequent breach of such covenant or any other covenant.</p>
+
+            <div className="section-label">Q.</div>
+            <p>All disputes arising from this Event not subject to mandatory, confidential, final, and binding arbitration in St. Johns County, Florida, pursuant to these Terms, shall be brought in the 7th Judicial Circuit in and for St. Johns County, Florida, and/or the Middle District of Florida, Jacksonville Division.</p>
+            <p>To see the complete set of Terms, visit the Florida Man Games at <a href="https://www.thefloridamangames.com/terms" target="_blank" rel="noopener noreferrer">www.thefloridamangames.com/terms</a>.</p>
+
+            <hr />
+
+            <div className="section-label">R. Payouts</div>
+            <p>Competitors who earn monetary prizes will be paid promptly in the exact amount of any and all winnings. Individuals should cash any checks within 30 days of receiving. Payouts are intended to be split evenly between all members of your team/group, however we retain no control or responsibility over how winnings are divided once payments are accepted/processed. The Florida Man Games LLC is not responsible for lost or stolen checks, however if check is lost or stolen in the mail, The Florida Man Games LLC will make efforts to void lost/stolen check and reissue. Accepting and/or processing payment signifies that you and your team/group have read, understood, and agreed to these Terms.</p>
+
+            <hr />
+
+            <div className="section-label">S. Vendors</div>
+            <div className="sub-label">Our Rules</div>
+            <p>The event will be held rain or shine. By submitting payment, you have agreed to be present despite weather conditions. No refunds will be given.</p>
+            <p>Vendors are NOT permitted to install signage or other advertising outside your designated space.</p>
+            <p>Vendors are responsible for bringing their own tables, chairs, display pieces, tents, etc. We are providing you simply with an open space.</p>
+            <p>Vendors who have secured larger spaces and are utilizing a 10x20 (or larger) tent, must hold a fire retardant certificate for their tent. (The fire marshal will inspect 10x20 tents.)</p>
+            <p>For vendors who are setting up tents, weights are REQUIRED. Vendors who do not have weights secured by the start of the event, will be asked to take down their tent. No exceptions.</p>
+            <p>Photographs of the vendor and/or the vendor's products may be used for publicity of event and upcoming events.</p>
+            <p>By submitting payment, you have agreed to remain open, operational, and serving for the duration of the event (from 9 a.m. to 9 p.m.) or until you sell out of product. If you sell out of product early, you are allowed to pack up, but you are strictly prohibited from bringing a vehicle on the field for safety reasons.</p>
+            <p>Vendor location has been determined by The Florida Man Games to ensure crowd and fire safety, help ensure vendor success and optimize guest experience. Please do not ask to be moved. The Florida Man Games does reserve the right to change a vendor location at any time.</p>
+            <p>No music, noise, or sound amplification devices shall be used by vendors on the field as to not interfere with other entertainment during the event.</p>
+
+            <div className="sub-label">The Nitty Gritty Details</div>
+            <p>Vendor check-in will begin at 9am Feb 19th until 4pm. Vendors can also load in Friday Feb 20 from 9am until 2pm. Vendors MUST be completely setup and operational by 8am.</p>
+            <p>Vendors will be sent a site map with a key. Please find your business name and identify your location prior to arrival. Upon check-in, you will be directed to your spot which will be marked with your space number.</p>
+            <p>You are welcome to drive your vehicle onto the field to unload. However, ALL vehicles (except food trucks and mobile booths) must be off the field no later than 8 a.m. NO EXCEPTIONS. We recommend unloading into your space and immediately moving your car before setting up.</p>
+            <p>Vendors have a designated parking area located near the vendor entrance.</p>
+            <p>We ask that all vendors are set up and fully operational no later than 8:00 a.m.</p>
+            <p>Vehicles for loading will not be allowed back on the field until 8:00 p.m. or when ALL spectators have left the field. This is to ensure the safety of all guests and staff members in attendance and to allow free flow of regular traffic.</p>
+            <p>During breakdown and load-out, vendors must remove all materials from their space. Vendors shall leave the location clean of trash and in the condition it was before the vendor occupied the station.</p>
+            <p>For vendors and food trucks requiring electricity: There is limited electric access on the field. If you need electricity, please let us know ASAP. If you are reliant upon electricity, please bring an inverter, jackery or generator as a backup. (Note that generators are subject to inspection by the fire marshal).</p>
+
+            <div className="sub-label">Rules Applying to Food Trucks and Cooking Concessions</div>
+            <p>Food Trucks offer fast festival food that is prepared within the truck. All operations must stay within the truck.</p>
+            <p>It is the responsibility of the food truck to have adequate food supply to be able to serve throughout the entire event.</p>
+            <p>Food trucks are encouraged to sell non-alcoholic beverages at your rate. (There is no fixed rate for drinks.) Note that alcohol sales are strictly prohibited.</p>
+            <p>All Food Trucks must have two types of fire extinguisher: a K-type fire extinguisher, for suppressing grease, fat, or cooking oil fires, and a multi-purpose (ABC type) fire extinguisher, for suppressing fires involving paper products or other types of fires. Service tags must be current and will be inspected by the fire marshal.</p>
+            <p>All Food Trucks must have appropriate hoods with extinguishing system.</p>
+            <p>Food Trucks and cooking concessions must be ready for fire marshal inspection no later than 8 a.m. on the day of event. The fire marshal will inspect each and every food truck and cooking concession. If you're not prepared to pass inspection at 8 a.m. the venue will not allow you to operate. No exceptions.</p>
+            <p>Cooking oil must be removed from the event site at the end of the event.</p>
+            <p>Food trucks, trailers, and mobile vehicles will not be permitted to leave the site until 8:00 p.m. or after ALL spectators have left the field. This is to ensure the safety of all guests and staff members in attendance and to allow free flow of regular street traffic.</p>
+
+            <hr />
+
+            <div className="section-label">T. Video/Photo Submissions</div>
+            <p>The Florida Man Games may use your submitted content on our social media accounts or programs, as well as other TV, podcasts, radio broadcasts, or other platforms, for promotional use, and to drive up excitement for your submission!</p>
+            <p>*Must be at least 18 to compete. One member of your team must be 21.</p>
+            <div className="indent-1">
+              <p>a. Your submission means you consent and are authorized to consent on behalf of each identifiable person that their name, image and likeness may be used for, e.g., any commercial purpose.</p>
+              <p>b. Your submission means that you grant an irrevocable license to The Florida Man Games LLC to use submission for any non-defamatory commercial purposes.</p>
+            </div>
+
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Footer ─── */
+    function Footer() {
+      return (
+        <footer className="bg-darker py-10" style={{ borderTop:'1px solid rgba(255,255,255,0.06)' }}>
+          <div className="max-w-7xl mx-auto px-8 md:px-16 flex flex-wrap justify-between items-center gap-4">
+            <div className="font-condensed font-black text-[20px] tracking-widest uppercase">
+              The Florida Man <span className="text-brand text-[22px]">Games™</span>
+            </div>
+            <nav aria-label="Footer navigation">
+              <div className="flex gap-6 flex-wrap">
+                <a href="https://www.thefloridamangames.com/faq" target="_blank" rel="noopener noreferrer"
+                   className="text-[14px] font-semibold tracking-[1px] uppercase hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.50)' }}>FAQ</a>
+                <a href="https://www.thefloridamangames.com/contact" target="_blank" rel="noopener noreferrer"
+                   className="text-[14px] font-semibold tracking-[1px] uppercase hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.50)' }}>Contact</a>
+                <a href="https://www.thefloridamangames.com/location" target="_blank" rel="noopener noreferrer"
+                   className="text-[14px] font-semibold tracking-[1px] uppercase hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.50)' }}>Location</a>
+              </div>
+            </nav>
+            <div className="text-[14px]" style={{ color:'rgba(255,255,255,0.50)' }}>
+              © 2027 The Florida Man Games™ · Orlando, FL
+            </div>
+          </div>
+          <div className="max-w-7xl mx-auto px-8 md:px-16 mt-4">
+            <p className="text-[11px]" style={{ color:'rgba(255,255,255,0.30)' }}>
+              ♿ This event is handicapped accessible.
+            </p>
+          </div>
+        </footer>
+      );
+    }
+
+    /* ─── App ─── */
+    function App() {
+      return (
+        <>
+          <Nav />
+          <main id="main-content">
+            <TermsHero />
+            <TermsContent />
+          </main>
+          <Footer />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
